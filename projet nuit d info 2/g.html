@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login Page</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: linear-gradient(135deg, #0a2463 0%, #1e3a5f 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 50px 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            width: 90%;
+            max-width: 500px;
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .logo h1 {
+            color: white;
+            font-size: 48px;
+            font-weight: bold;
+            letter-spacing: 2px;
+        }
+
+        .form-group {
+            margin-bottom: 30px;
+        }
+
+        label {
+            display: block;
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            text-transform: uppercase;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 15px 20px;
+            border: none;
+            border-radius: 10px;
+            font-size: 16px;
+            background: rgba(255, 255, 255, 0.9);
+            color: #333;
+        }
+
+        input[type="text"]::placeholder {
+            color: #999;
+        }
+
+        .password-section {
+            margin-bottom: 30px;
+        }
+
+        .password-label {
+            color: white;
+            font-size: 24px;
+            font-weight: bold;
+            margin-bottom: 20px;
+            text-transform: lowercase;
+        }
+
+        .icon-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .icon-btn {
+            aspect-ratio: 1;
+            border: none;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+
+        .icon-btn:hover {
+            background: rgba(255, 255, 255, 0.4);
+            transform: scale(1.05);
+        }
+
+        .icon-btn.active {
+            background: rgba(100, 200, 255, 0.5);
+            box-shadow: 0 0 15px rgba(100, 200, 255, 0.7);
+        }
+
+        .icon-btn svg {
+            width: 40px;
+            height: 40px;
+            fill: white;
+        }
+
+        .slider-group {
+            margin-bottom: 15px;
+        }
+
+        .slider-container {
+            background: rgba(255, 255, 255, 0.3);
+            border-radius: 50px;
+            padding: 18px 25px;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+            user-select: none;
+        }
+
+        .slider-container:hover {
+            background: rgba(255, 255, 255, 0.4);
+        }
+
+        .slider-fill {
+            position: absolute;
+            left: 0;
+            top: 0;
+            height: 100%;
+            background: rgba(100, 200, 255, 0.4);
+            transition: width 0.1s ease;
+            border-radius: 50px;
+        }
+
+        .slider-label {
+            position: relative;
+            z-index: 1;
+            color: white;
+            font-size: 18px;
+            font-weight: bold;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .slider-percentage {
+            font-size: 16px;
+            opacity: 0.9;
+        }
+
+        .register-btn {
+            width: 100%;
+            padding: 18px;
+            border: none;
+            border-radius: 10px;
+            background: white;
+            color: #0a2463;
+            font-size: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 30px;
+        }
+
+        .register-btn:hover {
+            background: #f0f0f0;
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+
+        .register-btn:active {
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="logo">
+            <h1>LOGIN</h1>
+        </div>
+
+        <form id="loginForm">
+            <div class="form-group">
+                <label for="userId">ID</label>
+                <input type="text" id="userId" placeholder="Enter your last name" required>
+            </div>
+
+            <div class="password-section">
+                <div class="password-label">enter password</div>
+                
+                <div class="icon-grid">
+                    <button type="button" class="icon-btn" data-icon="wifi">
+                        <svg viewBox="0 0 24 24"><path d="M1 9l2 2c4.97-4.97 13.03-4.97 18 0l2-2C16.93 2.93 7.08 2.93 1 9zm8 8l3 3 3-3c-1.65-1.66-4.34-1.66-6 0zm-4-4l2 2c2.76-2.76 7.24-2.76 10 0l2-2C15.14 9.14 8.87 9.14 5 13z"/></svg>
+                    </button>
+                    <button type="button" class="icon-btn" data-icon="bluetooth">
+                        <svg viewBox="0 0 24 24"><path d="M17.71 7.71L12 2h-1v7.59L6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 11 14.41V22h1l5.71-5.71-4.3-4.29 4.3-4.29zM13 5.83l1.88 1.88L13 9.59V5.83zm1.88 10.46L13 18.17v-3.76l1.88 1.88z"/></svg>
+                    </button>
+                    <button type="button" class="icon-btn" data-icon="location">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+                    </button>
+                    <button type="button" class="icon-btn" data-icon="flashlight">
+                        <svg viewBox="0 0 24 24"><path d="M6 2v6h.01L6 8.01 10 12v10h4V12l4-3.99-.01-.01H18V2H6zm3 4.5v-2h6v2H9z"/></svg>
+                    </button>
+                    <button type="button" class="icon-btn" data-icon="battery">
+                        <svg viewBox="0 0 24 24"><path d="M15.67 4H14V2h-4v2H8.33C7.6 4 7 4.6 7 5.33v15.33C7 21.4 7.6 22 8.33 22h7.33c.74 0 1.34-.6 1.34-1.33V5.33C17 4.6 16.4 4 15.67 4z"/></svg>
+                    </button>
+                    <button type="button" class="icon-btn" data-icon="block">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zM4 12c0-4.42 3.58-8 8-8 1.85 0 3.55.63 4.9 1.69L5.69 16.9C4.63 15.55 4 13.85 4 12zm8 8c-1.85 0-3.55-.63-4.9-1.69L18.31 7.1C19.37 8.45 20 10.15 20 12c0 4.42-3.58 8-8 8z"/></svg>
+                    </button>
+                    <button type="button" class="icon-btn" data-icon="signal">
+                        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/></svg>
+                    </button>
+                    <button type="button" class="icon-btn" data-icon="arrows">
+                        <svg viewBox="0 0 24 24"><path d="M12 8l-6 6 1.41 1.41L12 10.83l4.59 4.58L18 14z"/><path d="M12 2l-6 6 1.41 1.41L12 4.83l4.59 4.58L18 8z"/></svg>
+                    </button>
+                </div>
+
+                <div class="slider-group">
+                    <div class="slider-container" id="brightnessSlider">
+                        <div class="slider-fill" id="brightnessFill"></div>
+                        <div class="slider-label">
+                            <span>Brightness</span>
+                            <span class="slider-percentage" id="brightnessPercent">50%</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="slider-group">
+                    <div class="slider-container" id="soundSlider">
+                        <div class="slider-fill" id="soundFill"></div>
+                        <div class="slider-label">
+                            <span>Sound Level</span>
+                            <span class="slider-percentage" id="soundPercent">50%</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="register-btn">login</button>
+        </form>
+    </div>
+
+    <script>
+        // Icon button toggle functionality
+        const iconButtons = document.querySelectorAll('.icon-btn');
+        const selectedIcons = new Set();
+
+        iconButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const icon = btn.dataset.icon;
+                
+                if (btn.classList.contains('active')) {
+                    btn.classList.remove('active');
+                    selectedIcons.delete(icon);
+                } else {
+                    btn.classList.add('active');
+                    selectedIcons.add(icon);
+                }
+            });
+        });
+
+        // Slider functionality with mouse tracking
+        let brightnessLevel = 50;
+        let soundLevel = 50;
+
+        const brightnessSlider = document.getElementById('brightnessSlider');
+        const brightnessPercent = document.getElementById('brightnessPercent');
+        const brightnessFill = document.getElementById('brightnessFill');
+
+        const soundSlider = document.getElementById('soundSlider');
+        const soundPercent = document.getElementById('soundPercent');
+        const soundFill = document.getElementById('soundFill');
+
+        function updateSlider(slider, fill, percent, value) {
+            fill.style.width = value + '%';
+            percent.textContent = value + '%';
+        }
+
+        function handleSliderMove(e, slider, callback) {
+            const rect = slider.getBoundingClientRect();
+            const x = e.clientX - rect.left;
+            const percentage = Math.max(0, Math.min(100, (x / rect.width) * 100));
+            callback(Math.round(percentage));
+        }
+
+        // Initialize sliders
+        updateSlider(brightnessSlider, brightnessFill, brightnessPercent, brightnessLevel);
+        updateSlider(soundSlider, soundFill, soundPercent, soundLevel);
+
+        // Brightness slider
+        let isDraggingBrightness = false;
+
+        brightnessSlider.addEventListener('mousedown', (e) => {
+            isDraggingBrightness = true;
+            handleSliderMove(e, brightnessSlider, (value) => {
+                brightnessLevel = value;
+                updateSlider(brightnessSlider, brightnessFill, brightnessPercent, brightnessLevel);
+            });
+        });
+
+        document.addEventListener('mousemove', (e) => {
+            if (isDraggingBrightness) {
+                handleSliderMove(e, brightnessSlider, (value) => {
+                    brightnessLevel = value;
+                    updateSlider(brightnessSlider, brightnessFill, brightnessPercent, brightnessLevel);
+                });
+            }
+            if (isDraggingSound) {
+                handleSliderMove(e, soundSlider, (value) => {
+                    soundLevel = value;
+                    updateSlider(soundSlider, soundFill, soundPercent, soundLevel);
+                });
+            }
+        });
+
+        document.addEventListener('mouseup', () => {
+            isDraggingBrightness = false;
+            isDraggingSound = false;
+        });
+
+        brightnessSlider.addEventListener('click', (e) => {
+            if (!isDraggingBrightness) {
+                handleSliderMove(e, brightnessSlider, (value) => {
+                    brightnessLevel = value;
+                    updateSlider(brightnessSlider, brightnessFill, brightnessPercent, brightnessLevel);
+                });
+            }
+        });
+
+        // Sound slider
+        let isDraggingSound = false;
+
+        soundSlider.addEventListener('mousedown', (e) => {
+            isDraggingSound = true;
+            handleSliderMove(e, soundSlider, (value) => {
+                soundLevel = value;
+                updateSlider(soundSlider, soundFill, soundPercent, soundLevel);
+            });
+        });
+
+        soundSlider.addEventListener('click', (e) => {
+            if (!isDraggingSound) {
+                handleSliderMove(e, soundSlider, (value) => {
+                    soundLevel = value;
+                    updateSlider(soundSlider, soundFill, soundPercent, soundLevel);
+                });
+            }
+        });
+
+        // Form submission
+        document.getElementById('loginForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            const userId = document.getElementById('userId').value;
+            const password = Array.from(selectedIcons).join(',');
+            
+            if (selectedIcons.size === 0) {
+                alert('Please select at least one icon for your password');
+                return;
+            }
+
+            console.log('Login attempt:');
+            console.log('User ID:', userId);
+            console.log('Password Icons:', password);
+            console.log('Brightness:', brightnessLevel);
+            console.log('Sound Level:', soundLevel);
+            
+            alert(`Login submitted!\nUser: ${userId}\nPassword icons: ${selectedIcons.size} selected\nBrightness: ${brightnessLevel}\nSound: ${soundLevel}`);
+        });
+    </script>
+</body>
+</html>
